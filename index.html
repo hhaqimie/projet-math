@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Kawalan Agrotech Pintar | Analisis Terbitan Kanopi</title>
+    <title>Smart Agrotech Control System | Canopy Derivative Analysis</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -16,12 +16,12 @@
     <header class="border-b border-slate-800 bg-slate-950/50 backdrop-blur py-5 px-6 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-                <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase">Teknologi Pengurusan Ladang Jitu</span>
+                <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase">Precision Crop Management Technology</span>
                 <h1 class="text-2xl font-black text-white tracking-tight">SFA: Agrotech Canopy Growth Engine</h1>
             </div>
             <div class="flex items-center gap-3">
-                <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-md text-xs font-mono">Simulasi Dinamik v2.0</span>
-                <span class="bg-slate-800 text-slate-300 px-3 py-1 rounded-md text-xs font-semibold">PROGRAM SFA</span>
+                <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-md text-xs font-mono">Dynamic Simulation v2.0</span>
+                <span class="bg-slate-800 text-slate-300 px-3 py-1 rounded-md text-xs font-semibold">SFA PROGRAM</span>
             </div>
         </div>
     </header>
@@ -33,59 +33,59 @@
             <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-xl">
                 <div class="flex items-center gap-2 mb-3 text-emerald-400">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <h2 class="text-md font-bold uppercase tracking-wider text-slate-200">Cabaran Biosains Agrotek</h2>
+                    <h2 class="text-md font-bold uppercase tracking-wider text-slate-200">Agrotech Bioscience Challenge</h2>
                 </div>
                 <p class="text-slate-400 text-xs leading-relaxed">
-                    Dalam industri kelapa sawit (<i>Elaeis guineensis</i>) pintar di Malaysia, pemantauan keluasan kanopi (Leaf Area Index) secara digital adalah kritikal. Faktor luaran seperti dos pembajaan nitrogen dan kecekapan sistem pengairan mikro secara drastik mengubah kadar tumbesaran tumbuhan.
+                    In the modern Malaysian oil palm (<i>Elaeis guineensis</i>) industry, monitoring digital canopy expansion (Leaf Area Index) is critical. External environmental factors, such as nitrogen fertilizer dosage and micro-irrigation system efficiency, drastically alter the plant's metabolic growth trajectory.
                 </p>
             </div>
 
             <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-xl space-y-5">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 border-b border-slate-800 pb-2">Pembolehubah Persekitaran Ladang</h2>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 border-b border-slate-800 pb-2">Nursery Environmental Variables</h2>
                 
                 <div class="space-y-2">
                     <div class="flex justify-between text-xs">
-                        <span class="text-slate-400">Kandungan Baja Nitrogen (N)</span>
+                        <span class="text-slate-400">Nitrogen (N) Fertilizer Level</span>
                         <span id="nitrogenVal" class="text-emerald-400 font-bold font-mono">100% (Optimum)</span>
                     </div>
                     <input type="range" id="nitrogenSlider" min="50" max="150" value="100" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
-                    <span class="text-[10px] text-slate-500 block">Kekurangan nitrogen mengecilkan had kapasiti biologi maksimum (L).</span>
+                    <span class="text-[10px] text-slate-500 block">Nitrogen deficiency restricts the biological carrying capacity (L).</span>
                 </div>
 
                 <div class="space-y-2">
                     <div class="flex justify-between text-xs">
-                        <span class="text-slate-400">Kecekapan Pengairan / Impak Cuaca</span>
-                        <span id="weatherVal" class="text-amber-400 font-bold font-mono">Standard (Tiada Stress)</span>
+                        <span class="text-slate-400">Irrigation Efficiency / Climate Factor</span>
+                        <span id="weatherVal" class="text-amber-400 font-bold font-mono">Standard (No Stress)</span>
                     </div>
                     <input type="range" id="weatherSlider" min="1" max="3" value="2" step="1" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500">
                     <div class="flex justify-between text-[9px] text-slate-500 px-1">
-                        <span>Kemarau (El Niño)</span>
-                        <span>Normal</span>
-                        <span>Banjir (Monsun)</span>
+                        <span>Drought (El Niño)</span>
+                        <span>Standard</span>
+                        <span>Waterlogged (Monsoon)</span>
                     </div>
                 </div>
 
                 <button onclick="resetParameters()" class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold py-2 rounded-lg border border-slate-700/60 transition duration-200">
-                    Set Semula Industri Komersial
+                    Reset to Commercial Defaults
                 </button>
             </div>
 
             <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-xl space-y-4">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 border-b border-slate-800 pb-2">Formulasi Model Kalkulus</h2>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 border-b border-slate-800 pb-2">Calculus Model Modeling</h2>
                 
                 <div>
-                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">Fungsi Saiz Kanopi, f(x):</span>
+                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">Canopy Size Function, f(x):</span>
                     <div class="bg-slate-900 text-emerald-400 p-2.5 rounded border border-slate-800 font-mono text-xs my-1 overflow-x-auto text-center">
                         f(x) = L / (1 + e<sup>-k(x - x₀)</sup>)
                     </div>
                 </div>
 
                 <div>
-                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">Kadar Perubahan Segera (Terbitan), f'(x):</span>
+                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">Instantaneous Growth Rate (Derivative), f'(x):</span>
                     <div class="bg-slate-900 text-amber-400 p-2.5 rounded border border-slate-800 font-mono text-xs my-1 overflow-x-auto text-center">
                         f'(x) = k · f(x) · (1 - f(x)/L)
                     </div>
-                    <span class="text-[10px] text-slate-500 block leading-tight mt-1">Mengukur pertambahan luas kanopi bersih dalam unit <b>cm² sebulan</b> pada umur x.</span>
+                    <span class="text-[10px] text-slate-500 block leading-tight mt-1">Measures the net canopy expansion rate in <b>cm² per month</b> at age x.</span>
                 </div>
             </div>
 
@@ -96,8 +96,8 @@
             <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 shadow-xl">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
                     <div>
-                        <h2 class="text-lg font-bold text-white">Profil Tumbesaran Kanopi Kelapa Sawit (0-24 Bulan)</h2>
-                        <p class="text-xs text-slate-400">Klik di dalam kawasan plot garisan untuk menilai tindak balas biologi pada bulan tersebut.</p>
+                        <h2 class="text-lg font-bold text-white">Oil Palm Canopy Growth Profile (0-24 Months)</h2>
+                        <p class="text-xs text-slate-400">Click inside the chart plot area to evaluate physiological responses at that exact month.</p>
                     </div>
                 </div>
 
@@ -109,24 +109,24 @@
             <div id="inspectorPanel" class="bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-800 rounded-xl p-5 shadow-2xl transition-all duration-300">
                 <div class="flex items-center gap-2 mb-3">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-400">Enjin Diagnosis Agrotek & Kalkulus</h2>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-400">Calculus & Agrotech Diagnostic Engine</h2>
                 </div>
 
                 <div id="inspectorDefault">
-                    <p class="text-xs text-slate-400 italic">Sila klik mana-mana titik koordinat pada graf di atas untuk melihat nilai terbitan semasa, tafsiran agronomik, dan pelan tindakan pengurusan ladang.</p>
+                    <p class="text-xs text-slate-400 italic">Click any point coordinate on the chart above to evaluate the instantaneous derivative value, agronomic interpretation, and targeted field management response.</p>
                 </div>
 
                 <div id="inspectorData" class="hidden grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div class="md:col-span-3 bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-center">
-                        <span class="text-[10px] text-slate-500 uppercase font-bold block">Peringkat Umur (x)</span>
+                        <span class="text-[10px] text-slate-500 uppercase font-bold block">Plant Age (x)</span>
                         <span id="readoutX" class="text-2xl font-black text-white">--</span>
                     </div>
                     <div class="md:col-span-4 bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-center">
-                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Kadar Tumbesaran f'(x)</span>
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Growth Velocity f'(x)</span>
                         <span id="readoutYPrime" class="text-2xl font-black text-amber-400">--</span>
                     </div>
                     <div class="md:col-span-5 border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-5">
-                        <span class="text-xs text-emerald-400 font-bold block mb-1">Analisis Lapangan (Agronomik):</span>
+                        <span class="text-xs text-emerald-400 font-bold block mb-1">Agronomic Field Analysis:</span>
                         <p id="readoutLayman" class="text-xs text-slate-300 leading-relaxed"></p>
                     </div>
                 </div>
@@ -134,40 +134,40 @@
 
             <div class="bg-slate-950 rounded-xl border border-slate-800 shadow-xl overflow-hidden">
                 <div class="flex border-b border-slate-800 bg-slate-950 px-4">
-                    <button id="tab1Btn" onclick="switchTab(1)" class="tab-btn active py-3 px-4 text-xs font-bold uppercase tracking-wider transition-all">Sains Biosains Jitu</button>
-                    <button id="tab2Btn" onclick="switchTab(2)" class="tab-btn py-3 px-4 text-xs font-bold uppercase tracking-wider transition-all">Langkah Kerja Terbitan Matematik</button>
+                    <button id="tab1Btn" onclick="switchTab(1)" class="tab-btn active py-3 px-4 text-xs font-bold uppercase tracking-wider transition-all">Precision Bioscience</button>
+                    <button id="tab2Btn" onclick="switchTab(2)" class="tab-btn py-3 px-4 text-xs font-bold uppercase tracking-wider transition-all">Mathematical Derivative Steps</button>
                 </div>
 
                 <div class="p-6 text-xs leading-relaxed text-slate-400 space-y-4">
                     <div id="tab1Content" class="space-y-3">
-                        <h3 class="text-sm font-bold text-slate-200">Mengapa Purata Biasa (Discrete Average) Tidak Membantu Pengurusan Ladang?</h3>
+                        <h3 class="text-sm font-bold text-slate-200">Why Traditional Discrete Averages Fail Precision Agriculture?</h3>
                         <p>
-                            Peladang tradisional lazimnya mengira purata tumbesaran bulanan secara kasar: <code>[Saiz Akhir - Saiz Awal] / Jumlah Bulan</code>. Kaedah ini gagal mengesan perubahan fisiologi mendadak yang berlaku pada fasa eksponen tanaman. Dengan mengira terbitan pertama <b>f'(x)</b>, pengurus agroteknologi boleh menjejak perubahan biologi pada saat ia berlaku (instantaneous rate), membolehkan automasi IoT menyembur nutrient tepat pada masa optimum.
+                            Traditional plantation managers compute monthly growth using crude discrete equations: <code>[Final Size - Initial Size] / Total Months</code>. This macroscopic approach fails to capture sudden biological acceleration within the crop's exponential vegetative phase. Evaluating the first derivative <b>f'(x)</b> yields the exact instantaneous rate of change, empowering smart automated IoT telemetry to sync fertilizer applications perfectly with peak metabolic demands.
                         </p>
                         <div class="pt-2">
-                            <span class="font-semibold text-slate-300 block">Punca Rujukan Data Komersial Malaysia:</span>
+                            <span class="font-semibold text-slate-300 block">Commercial Malaysian Data Standard References:</span>
                             <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-400">
-                                <li><b>MPOB Information Series (Nursery Management):</b> Penanda aras phenotypical luas kanopi sawit klon komersial Malaysia.</li>
-                                <li><b>MARDI Agrotech Journal:</b> Parameter matematik kesan regresi input pengairan mikro terhadap pembukaan stomata daun sawit muda.</li>
+                                <li><b>MPOB Information Series (Nursery Management):</b> Baseline phenotypic canopy index standards for high-yield commercial oil palm clones.</li>
+                                <li><b>MARDI Agrotech Journal:</b> Mathematical regression parameters outlining micro-irrigation efficiency on stomatal conductance in immature crops.</li>
                             </ul>
                         </div>
                     </div>
 
                     <div id="tab2Content" class="hidden space-y-4 font-mono bg-slate-900/40 p-4 rounded-lg border border-slate-800/60">
-                        <p class="text-emerald-400 font-bold">// Pembuktian Terbitan Menggunakan Petua Rantai (Chain Rule)</p>
+                        <p class="text-emerald-400 font-bold">// Derivative Proof Using the Chain Rule</p>
                         <div>
-                            1. Anggap fungsi asal berbentuk: f(x) = L · [1 + e<sup>-k(x - x₀)</sup>]<sup>-1</sup>
+                            1. Define the original logistic growth function: f(x) = L · [1 + e<sup>-k(x - x₀)</sup>]<sup>-1</sup>
                         </div>
                         <div>
-                            2. Ambil terbitan luar menggunakan petua kuasa, kemudian darab terbitan dalam u(x):
-                            <br>&nbsp;&nbsp;&nbsp;f'(x) = -L · [1 + e<sup>-k(x - x₀)</sup>]<sup>-2</sup> · (-k · e<sup>-k(x - x₀)</sup>)
+                            2. Differentiate the outer structure using the power rule, then multiply by internal derivative u'(x):
+                            <br>&nbsp;&nbsp;&nbsp;f'(x) = -L · [1 + e<sup>-k(x - x₀)</sup>] appet<sup>-2</sup> · (-k · e<sup>-k(x - x₀)</sup>)
                         </div>
                         <div>
-                            3. Susun semula pecahan untuk mengekstrak komponen asal f(x):
+                            3. Algebraically rearrange terms to isolate the core f(x) function component:
                             <br>&nbsp;&nbsp;&nbsp;f'(x) = k · { L / [1 + e<sup>-k(x - x₀)</sup>] } · { [e<sup>-k(x - x₀)</sup>] / [1 + e<sup>-k(x - x₀)</sup>] }
                         </div>
                         <div>
-                            4. Kerana { [e<sup>-k(x - x₀)</sup>] / [1 + e<sup>-k(x - x₀)</sup>] } bersamaan dengan (1 - f(x)/L), maka pembuktian selesai:
+                            4. Since { [e<sup>-k(x - x₀)</sup>] / [1 + e<sup>-k(x - x₀)</sup>] } identity equals (1 - f(x)/L), the analytical proof is verified:
                             <br>&nbsp;&nbsp;&nbsp;<span class="text-amber-400 font-bold">f'(x) = k · f(x) · (1 - f(x)/L)</span>
                         </div>
                     </div>
@@ -178,7 +178,7 @@
     </main>
 
     <footer class="text-center py-6 text-[11px] text-slate-600 border-t border-slate-800/60 bg-slate-950 mt-12 font-mono">
-        Sistem Simulasi Akademik SFA: Agrotech — Hak Cipta Terpelihara © 2026
+        SFA: Agrotech Academic Simulation Engine — All Rights Reserved © 2026
     </footer>
 
     <script>
@@ -216,10 +216,10 @@
         let agrotechChart = new Chart(ctx, {
             type: 'line',
             data: {
-                labels: months.map(m => `Bulan ${m}`),
+                labels: months.map(m => `Month ${m}`),
                 datasets: [
                     {
-                        label: 'Saiz Kanopi f(x) (cm²)',
+                        label: 'Canopy Size f(x) (cm²)',
                         data: [],
                         borderColor: '#10b981',
                         borderWidth: 3,
@@ -229,7 +229,7 @@
                         tension: 0.2
                     },
                     {
-                        label: "Kadar Pertumbuhan f'(x) (cm²/bulan)",
+                        label: "Growth Velocity f'(x) (cm²/month)",
                         data: [],
                         borderColor: '#f59e0b',
                         borderWidth: 2,
@@ -249,13 +249,13 @@
                         type: 'linear', display: true, position: 'left',
                         grid: { color: '#1e293b' },
                         ticks: { color: '#10b981' },
-                        title: { display: true, text: 'Total Luas Daun (cm²)', color: '#10b981', font: { weight: 'bold' } }
+                        title: { display: true, text: 'Total Leaf Area (cm²)', color: '#10b981', font: { weight: 'bold' } }
                     },
                     y1: {
                         type: 'linear', display: true, position: 'right',
                         grid: { drawOnChartArea: false },
                         ticks: { color: '#f59e0b' },
-                        title: { display: true, text: 'Kadar Pertumbuhan (cm²/bulan)', color: '#f59e0b', font: { weight: 'bold' } }
+                        title: { display: true, text: 'Growth Rate (cm²/month)', color: '#f59e0b', font: { weight: 'bold' } }
                     }
                 },
                 plugins: { legend: { labels: { color: '#f8fafc', font: { size: 11 } } } },
@@ -293,7 +293,7 @@
             else document.getElementById('nitrogenVal').className = "text-emerald-400 font-bold font-mono";
 
             const weather = parseInt(document.getElementById('weatherSlider').value);
-            const wText = ["Kekeringan (Stress Hidrik)", "Standard (Tiada Stress)", "Banjir (Stagnasi Akar)"];
+            const wText = ["Drought Stress (Hydric Stress)", "Standard (No Stress)", "Waterlogged (Root Stagnation)"];
             const wClass = ["text-rose-400 font-bold font-mono", "text-emerald-400 font-bold font-mono", "text-cyan-400 font-bold font-mono"];
             document.getElementById('weatherVal').innerText = wText[weather-1];
             document.getElementById('weatherVal').className = wClass[weather-1];
@@ -309,20 +309,20 @@
             document.getElementById('inspectorData').classList.remove('hidden');
             document.getElementById('inspectorPanel').className = "bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-amber-500 rounded-xl p-5 shadow-2xl transition-all duration-200";
 
-            document.getElementById('readoutX').innerText = `Bulan ${x}`;
-            document.getElementById('readoutYPrime').innerText = `+${rate.toFixed(2)} cm²/bln`;
+            document.getElementById('readoutX').innerText = `Month ${x}`;
+            document.getElementById('readoutYPrime').innerText = `+${rate.toFixed(2)} cm²/mo`;
 
             let analysis = "";
             if (x < 8) {
-                analysis = `Fasa Permulaan (Lag Phase). Nilai terbitan kecil (${rate.toFixed(1)} cm²/bulan). Pokok sawit sedang membina tisu asas. Pembajaan peringkat awal perlu fokus kepada pembangunan akar, bukan daun.`;
+                analysis = `Establishment Stage (Lag Phase). The derivative value is low (+${rate.toFixed(1)} cm²/month). The oil palm seedling is allocating metabolic energy to subterranean root structure development. Early-stage nursery schedules should prioritize root anchoring over foliar canopy expansion.`;
             } else if (x >= 8 && x <= 14) {
                 if (x === 12) {
-                    analysis = `TITIK INFLEKSI MAKSIMUM! Pada Bulan 12, terbitan pertama mencapai puncak tertinggi (+${rate.toFixed(1)} cm²/bulan). Kecekapan metabolisme pokok sawit berada di tahap 100%. Ini adalah tingkap masa kritikal (critical window) untuk menyembur penggalak pembesaran bagi memaksimumkan hasil masa depan.`;
+                    analysis = `MAXIMUM INFLECTION POINT! At Month 12, the first derivative peaks at its absolute physiological ceiling (+${rate.toFixed(1)} cm²/month). Crop metabolic efficiency is running at 100%. This marks the critical agronomic window to deploy precision nitrogen boosters to maximize long-term yields.`;
                 } else {
-                    analysis = `Fasa Eksponen. Kadar peningkatan kanopi sedang memecut dengan sangat laju. Tumbuhan memerlukan bekalan air yang sangat konsisten untuk menyokong pengembangan sel daun yang agresif.`;
+                    analysis = `Exponential Phase. Canopy expansion speed is accelerating dramatically. The crop requires strict, consistent micro-irrigation schedules to prevent moisture stress from hindering aggressive foliar cell expansion.`;
                 }
             } else {
-                analysis = `Fasa Matang (Diminishing Returns). Nilai terbitan menjunam menghampiri sifar. Kanopi pokok sawit sudah mencapai had muatan fizikal maksimum ruang pelepah. Pembajaan nitrogen perlu dikurangkan bagi mengelakkan pembaziran toksik.`;
+                analysis = `Maturation Stage (Diminishing Returns). The derivative curve slopes toward zero (+${rate.toFixed(2)} cm²/month). The canopy has reached its maximum physical crowding limit. Nitrogen fertilizer application must be dialed back to eliminate toxic soil runoff and financial waste.`;
             }
             document.getElementById('readoutLayman').innerText = analysis;
         }
