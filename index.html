@@ -3,240 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Agrotech Control System | Canopy Derivative Analysis</title>
+    <title>Simple Integration Calculator</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
     <style>
-        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-        .tab-btn.active { border-color: #10b981; color: #10b981; border-bottom-width: 2px; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f5f7fb;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 800px;
+        }
+        h1 {
+            margin-top: 0;
+            color: #1a73e8;
+            font-size: 24px;
+            text-align: center;
+        }
+        .input-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 600px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #5f6368;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #dadce0;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            border-color: #1a73e8;
+        }
+        button {
+            grid-column: 1 / -1;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #1557b0;
+        }
+        .result-box {
+            background-color: #e8f0fe;
+            border-left: 5px solid #1a73e8;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .error {
+            background-color: #fce8e6;
+            border-left: 5px solid #d93025;
+            color: #a51d24;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen antialiased">
+<body>
 
-    <header class="border-b border-slate-800 bg-slate-950/50 backdrop-blur py-5 px-6 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-                <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase">Precision Crop Management Technology</span>
-                <h1 class="text-2xl font-black text-white tracking-tight">SFA: Agrotech Canopy Growth Engine</h1>
-            </div>
-            <div class="flex items-center gap-3">
-                <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-md text-xs font-mono">Dynamic Simulation v2.0</span>
-                <span class="bg-slate-800 text-slate-300 px-3 py-1 rounded-md text-xs font-semibold">SFA PROGRAM</span>
-            </div>
+<div class="container">
+    <h1>Definite Integral Calculator</h1>
+    
+    <div class="input-grid">
+        <div class="input-group">
+            <label for="functionInput">Function f(x)</label>
+            <input type="text" id="functionInput" value="x^2 - 2x" placeholder="e.g., sin(x), x^2, 2*x + 5">
         </div>
-    </header>
+        <div class="input-group">
+            <label for="boundA">Lower Bound (a)</label>
+            <input type="number" id="boundA" value="0" step="any">
+        </div>
+        <div class="input-group">
+            <label for="boundB">Upper Bound (b)</label>
+            <input type="number" id="boundB" value="3" step="any">
+        </div>
+        <button onclick="calculateAndPlot()">Calculate & Plot</button>
+    </div>
 
-    <main class="max-w-7xl mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <section class="lg:col-span-4 space-y-6">
+    <div id="result" class="result-box">
+        Result will appear here.
+    </div>
+
+    <div class="chart-container">
+        <canvas id="myChart"></canvas>
+    </div>
+</div>
+
+<script>
+    let myChart = null;
+
+    function calculateAndPlot() {
+        const formula = document.getElementById('functionInput').value;
+        const a = parseFloat(document.getElementById('boundA').value);
+        const b = parseFloat(document.getElementById('boundB').value);
+        const resultDiv = document.getElementById('result');
+
+        if (isNaN(a) || !formula) {
+            showError("Please enter a valid function and numerical bounds.");
+            return;
+        }
+
+        try {
+            // Compile the math expression using math.js
+            const compiledExpr = math.compile(formula);
+
+            // 1. Numerical Integration using Simpson's Rule (N = 1000 intervals)
+            const N = 1000; 
+            const h = (b - a) / N;
+            let integrationSum = compiledExpr.evaluate({x: a}) + compiledExpr.evaluate({x: b});
+
+            for (let i = 1; i < N; i++) {
+                const x = a + i * h;
+                const y = compiledExpr.evaluate({x: x});
+                if (isNaN(y)) throw new Error("Undefined value encountered inside bounds.");
+                integrationSum += (i % 2 === 0 ? 2 : 4) * y;
+            }
+            const integralResult = (h / 3) * integrationSum;
+
+            // Display numerical result rounded nicely
+            resultDiv.className = "result-box";
+            resultDiv.innerHTML = `∫<sub>${a}</sub><sup>${b}</sup> (${formula}) dx ≈ <strong>${integralResult.toFixed(5)}</strong>`;
+
+            // 2. Generate Data Points for Charting
+            // We widen the viewport slightly past the bounds [a, b] to give visual context like Desmos
+            const padding = Math.max(Math.abs(b - a) * 0.5, 2);
+            const viewMin = Math.min(a, b) - padding;
+            const viewMax = Math.max(a, b) + padding;
             
-            <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-xl">
-                <div class="flex items-center gap-2 mb-3 text-emerald-400">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <h2 class="text-md font-bold uppercase tracking-wider text-slate-200">Agrotech Bioscience Challenge</h2>
-                </div>
-                <p class="text-slate-400 text-xs leading-relaxed">
-                    In the modern Malaysian oil palm (<i>Elaeis guineensis</i>) industry, monitoring digital canopy expansion (Leaf Area Index) is critical. External environmental factors, such as nitrogen fertilizer dosage and micro-irrigation system efficiency, drastically alter the plant's metabolic growth trajectory.
-                </p>
-            </div>
+            const totalPoints = 300;
+            const step = (viewMax - viewMin) / totalPoints;
 
-            <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-xl space-y-5">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 border-b border-slate-800 pb-2">Nursery Environmental Variables</h2>
-                
-                <div class="space-y-2">
-                    <div class="flex justify-between text-xs">
-                        <span class="text-slate-400">Nitrogen (N) Fertilizer Level</span>
-                        <span id="nitrogenVal" class="text-emerald-400 font-bold font-mono">100% (Optimum)</span>
-                    </div>
-                    <input type="range" id="nitrogenSlider" min="50" max="150" value="100" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
-                    <span class="text-[10px] text-slate-500 block">Nitrogen deficiency restricts the biological carrying capacity (L).</span>
-                </div>
+            const mainLineData = [];
+            const shadedAreaData = [];
 
-                <div class="space-y-2">
-                    <div class="flex justify-between text-xs">
-                        <span class="text-slate-400">Irrigation Efficiency / Climate Factor</span>
-                        <span id="weatherVal" class="text-amber-400 font-bold font-mono">Standard (No Stress)</span>
-                    </div>
-                    <input type="range" id="weatherSlider" min="1" max="3" value="2" step="1" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500">
-                    <div class="flex justify-between text-[9px] text-slate-500 px-1">
-                        <span>Drought (El Niño)</span>
-                        <span>Standard</span>
-                        <span>Waterlogged (Monsoon)</span>
-                    </div>
-                </div>
+            for (let i = 0; i <= totalPoints; i++) {
+                const x = viewMin + i * step;
+                let y = 0;
+                try {
+                    y = compiledExpr.evaluate({x: x});
+                } catch(e) { y = null; } // Handle undefined areas safely
 
-                <button onclick="resetParameters()" class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold py-2 rounded-lg border border-slate-700/60 transition duration-200">
-                    Reset to Commercial Defaults
-                </button>
-            </div>
+                if (typeof y === 'number' && !isNaN(y)) {
+                    mainLineData.push({x: x, y: y});
+                    
+                    // If x falls within the integration bounds [a, b], map it to the shaded area dataset
+                    if (x >= Math.min(a, b) && x <= Math.max(a, b)) {
+                        shadedAreaData.push({x: x, y: y});
+                    }
+                }
+            }
 
-            <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-xl space-y-4">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 border-b border-slate-800 pb-2">Calculus Model Modeling</h2>
-                
-                <div>
-                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">Canopy Size Function, f(x):</span>
-                    <div class="bg-slate-900 text-emerald-400 p-2.5 rounded border border-slate-800 font-mono text-xs my-1 overflow-x-auto text-center">
-                        f(x) = L / (1 + e<sup>-k(x - x₀)</sup>)
-                    </div>
-                </div>
+            // 3. Render or Update Chart.js Instance
+            updateChart(mainLineData, shadedAreaData, formula, a, b);
 
-                <div>
-                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">Instantaneous Growth Rate (Derivative), f'(x):</span>
-                    <div class="bg-slate-900 text-amber-400 p-2.5 rounded border border-slate-800 font-mono text-xs my-1 overflow-x-auto text-center">
-                        f'(x) = k · f(x) · (1 - f(x)/L)
-                    </div>
-                    <span class="text-[10px] text-slate-500 block leading-tight mt-1">Measures the net canopy expansion rate in <b>cm² per month</b> at age x.</span>
-                </div>
-            </div>
+        } catch (error) {
+            showError("Error: " + error.message);
+        }
+    }
 
-        </section>
+    function showError(msg) {
+        const resultDiv = document.getElementById('result');
+        resultDiv.className = "result-box error";
+        resultDiv.innerText = msg;
+    }
 
-        <section class="lg:col-span-8 space-y-6">
-            
-            <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 shadow-xl">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-white">Oil Palm Canopy Growth Profile (0-24 Months)</h2>
-                        <p class="text-xs text-slate-400">Click inside the chart plot area to evaluate physiological responses at that exact month.</p>
-                    </div>
-                </div>
+    function updateChart(lineData, areaData, label, a, b) {
+        const ctx = document.getElementById('myChart').getContext('2d');
 
-                <div class="relative w-full h-80 sm:h-96">
-                    <canvas id="agrotechChart"></canvas>
-                </div>
-            </div>
-
-            <div id="inspectorPanel" class="bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-800 rounded-xl p-5 shadow-2xl transition-all duration-300">
-                <div class="flex items-center gap-2 mb-3">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-400">Calculus & Agrotech Diagnostic Engine</h2>
-                </div>
-
-                <div id="inspectorDefault">
-                    <p class="text-xs text-slate-400 italic">Click any point coordinate on the chart above to evaluate the instantaneous derivative value, agronomic interpretation, and targeted field management response.</p>
-                </div>
-
-                <div id="inspectorData" class="hidden grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                    <div class="md:col-span-3 bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-center">
-                        <span class="text-[10px] text-slate-500 uppercase font-bold block">Plant Age (x)</span>
-                        <span id="readoutX" class="text-2xl font-black text-white">--</span>
-                    </div>
-                    <div class="md:col-span-4 bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-center">
-                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Growth Velocity f'(x)</span>
-                        <span id="readoutYPrime" class="text-2xl font-black text-amber-400">--</span>
-                    </div>
-                    <div class="md:col-span-5 border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-5">
-                        <span class="text-xs text-emerald-400 font-bold block mb-1">Agronomic Field Analysis:</span>
-                        <p id="readoutLayman" class="text-xs text-slate-300 leading-relaxed"></p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-slate-950 rounded-xl border border-slate-800 shadow-xl overflow-hidden">
-                <div class="flex border-b border-slate-800 bg-slate-950 px-4">
-                    <button id="tab1Btn" onclick="switchTab(1)" class="tab-btn active py-3 px-4 text-xs font-bold uppercase tracking-wider transition-all">Precision Bioscience</button>
-                    <button id="tab2Btn" onclick="switchTab(2)" class="tab-btn py-3 px-4 text-xs font-bold uppercase tracking-wider transition-all">Mathematical Derivative Steps</button>
-                </div>
-
-                <div class="p-6 text-xs leading-relaxed text-slate-400 space-y-4">
-                    <div id="tab1Content" class="space-y-3">
-                        <h3 class="text-sm font-bold text-slate-200">Why Traditional Discrete Averages Fail Precision Agriculture?</h3>
-                        <p>
-                            Traditional plantation managers compute monthly growth using crude discrete equations: <code>[Final Size - Initial Size] / Total Months</code>. This macroscopic approach fails to capture sudden biological acceleration within the crop's exponential vegetative phase. Evaluating the first derivative <b>f'(x)</b> yields the exact instantaneous rate of change, empowering smart automated IoT telemetry to sync fertilizer applications perfectly with peak metabolic demands.
-                        </p>
-                        <div class="pt-2">
-                            <span class="font-semibold text-slate-300 block">Commercial Malaysian Data Standard References:</span>
-                            <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-400">
-                                <li><b>MPOB Information Series (Nursery Management):</b> Baseline phenotypic canopy index standards for high-yield commercial oil palm clones.</li>
-                                <li><b>MARDI Agrotech Journal:</b> Mathematical regression parameters outlining micro-irrigation efficiency on stomatal conductance in immature crops.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div id="tab2Content" class="hidden space-y-4 font-mono bg-slate-900/40 p-4 rounded-lg border border-slate-800/60">
-                        <p class="text-emerald-400 font-bold">// Derivative Proof Using the Chain Rule</p>
-                        <div>
-                            1. Define the original logistic growth function: f(x) = L · [1 + e<sup>-k(x - x₀)</sup>]<sup>-1</sup>
-                        </div>
-                        <div>
-                            2. Differentiate the outer structure using the power rule, then multiply by internal derivative u'(x):
-                            <br>&nbsp;&nbsp;&nbsp;f'(x) = -L · [1 + e<sup>-k(x - x₀)</sup>] appet<sup>-2</sup> · (-k · e<sup>-k(x - x₀)</sup>)
-                        </div>
-                        <div>
-                            3. Algebraically rearrange terms to isolate the core f(x) function component:
-                            <br>&nbsp;&nbsp;&nbsp;f'(x) = k · { L / [1 + e<sup>-k(x - x₀)</sup>] } · { [e<sup>-k(x - x₀)</sup>] / [1 + e<sup>-k(x - x₀)</sup>] }
-                        </div>
-                        <div>
-                            4. Since { [e<sup>-k(x - x₀)</sup>] / [1 + e<sup>-k(x - x₀)</sup>] } identity equals (1 - f(x)/L), the analytical proof is verified:
-                            <br>&nbsp;&nbsp;&nbsp;<span class="text-amber-400 font-bold">f'(x) = k · f(x) · (1 - f(x)/L)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-    <footer class="text-center py-6 text-[11px] text-slate-600 border-t border-slate-800/60 bg-slate-950 mt-12 font-mono">
-        SFA: Agrotech Academic Simulation Engine — All Rights Reserved © 2026
-    </footer>
-
-    <script>
-        // Baseline constants
-        let base_L = 600;    // Maximum capacity (cm^2)
-        let base_k = 0.32;   // Growth velocity multiplier
-        const x0 = 12;       // Inflection point occurs exactly at month 12
-
-        const months = Array.from({length: 25}, (_, i) => i); // 0 to 24 months
-
-        // Core Functions
-        function getL() {
-            const nitroPercent = document.getElementById('nitrogenSlider').value / 100;
-            return base_L * nitroPercent; 
+        if (myChart) {
+            myChart.destroy(); // Clear old graph canvas before rebuilding
         }
 
-        function getK() {
-            const weather = parseInt(document.getElementById('weatherSlider').value);
-            if(weather === 1) return base_k * 0.6; // Drought stunts growth speed
-            if(weather === 3) return base_k * 0.75; // Waterlogged roots slow metabolism
-            return base_k; // Normal conditions
-        }
-
-        function f(x, L_val, k_val) {
-            return L_val / (1 + Math.exp(-k_val * (x - x0)));
-        }
-
-        function fPrime(x, L_val, k_val) {
-            const fx = f(x, L_val, k_val);
-            return k_val * fx * (1 - (fx / L_val));
-        }
-
-        // Initialize Chart
-        const ctx = document.getElementById('agrotechChart').getContext('2d');
-        let agrotechChart = new Chart(ctx, {
+        myChart = new Chart(ctx, {
             type: 'line',
             data: {
-                labels: months.map(m => `Month ${m}`),
                 datasets: [
                     {
-                        label: 'Canopy Size f(x) (cm²)',
-                        data: [],
-                        borderColor: '#10b981',
+                        label: `f(x) = ${label}`,
+                        data: lineData,
+                        borderColor: '#1a73e8',
                         borderWidth: 3,
-                        backgroundColor: 'rgba(16, 185, 129, 0.03)',
-                        fill: true,
-                        yAxisID: 'y',
-                        tension: 0.2
+                        pointRadius: 0,
+                        fill: false,
+                        tension: 0.1
                     },
                     {
-                        label: "Growth Velocity f'(x) (cm²/month)",
-                        data: [],
-                        borderColor: '#f59e0b',
-                        borderWidth: 2,
-                        borderDash: [4, 4],
-                        backgroundColor: 'transparent',
-                        yAxisID: 'y1',
-                        tension: 0.2
+                        label: `Integrated Area (from ${a} to ${b})`,
+                        data: areaData,
+                        borderColor: 'transparent',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(26, 115, 232, 0.25)', // Semi-transparent shading
+                        fill: 'origin', // Fills down/up to the x-axis
                     }
                 ]
             },
@@ -244,109 +240,44 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {
-                    x: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
-                    y: { 
-                        type: 'linear', display: true, position: 'left',
-                        grid: { color: '#1e293b' },
-                        ticks: { color: '#10b981' },
-                        title: { display: true, text: 'Total Leaf Area (cm²)', color: '#10b981', font: { weight: 'bold' } }
+                    x: {
+                        type: 'linear',
+                        position: 'bottom',
+                        grid: {
+                            color: '#e0e0e0'
+                        },
+                        title: {
+                            display: true,
+                            text: 'x'
+                        }
                     },
-                    y1: {
-                        type: 'linear', display: true, position: 'right',
-                        grid: { drawOnChartArea: false },
-                        ticks: { color: '#f59e0b' },
-                        title: { display: true, text: 'Growth Rate (cm²/month)', color: '#f59e0b', font: { weight: 'bold' } }
+                    y: {
+                        type: 'linear',
+                        grid: {
+                            color: '#e0e0e0'
+                        },
+                        title: {
+                            display: true,
+                            text: 'y'
+                        }
                     }
                 },
-                plugins: { legend: { labels: { color: '#f8fafc', font: { size: 11 } } } },
-                onClick: (e, elements) => {
-                    if (elements.length > 0) {
-                        const index = elements[0].index;
-                        evaluatePoint(index);
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `(${context.parsed.x.toFixed(2)}, ${context.parsed.y.toFixed(2)})`;
+                            }
+                        }
                     }
                 }
             }
         });
+    }
 
-        // Update chart data dynamically when sliders move
-        function updateSimulation() {
-            const currentL = getL();
-            const currentK = getK();
+    // Run initial calculation on load
+    window.onload = calculateAndPlot;
+</script>
 
-            const dataFx = [];
-            const dataFPrime = [];
-
-            months.forEach(m => {
-                dataFx.push(f(m, currentL, currentK).toFixed(1));
-                dataFPrime.push(fPrime(m, currentL, currentK).toFixed(2));
-            });
-
-            agrotechChart.data.datasets[0].data = dataFx;
-            agrotechChart.data.datasets[1].data = dataFPrime;
-            agrotechChart.update();
-
-            // Dynamic text descriptors for the UI sliders
-            const nitro = document.getElementById('nitrogenSlider').value;
-            document.getElementById('nitrogenVal').innerText = nitro == 100 ? "100% (Optimum)" : `${nitro}%`;
-            if(nitro < 100) document.getElementById('nitrogenVal').className = "text-rose-400 font-bold font-mono";
-            else if(nitro > 100) document.getElementById('nitrogenVal').className = "text-cyan-400 font-bold font-mono";
-            else document.getElementById('nitrogenVal').className = "text-emerald-400 font-bold font-mono";
-
-            const weather = parseInt(document.getElementById('weatherSlider').value);
-            const wText = ["Drought Stress (Hydric Stress)", "Standard (No Stress)", "Waterlogged (Root Stagnation)"];
-            const wClass = ["text-rose-400 font-bold font-mono", "text-emerald-400 font-bold font-mono", "text-cyan-400 font-bold font-mono"];
-            document.getElementById('weatherVal').innerText = wText[weather-1];
-            document.getElementById('weatherVal').className = wClass[weather-1];
-        }
-
-        // Evaluate calculus values at clicked index
-        function evaluatePoint(x) {
-            const currentL = getL();
-            const currentK = getK();
-            const rate = fPrime(x, currentL, currentK);
-            
-            document.getElementById('inspectorDefault').classList.add('hidden');
-            document.getElementById('inspectorData').classList.remove('hidden');
-            document.getElementById('inspectorPanel').className = "bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-amber-500 rounded-xl p-5 shadow-2xl transition-all duration-200";
-
-            document.getElementById('readoutX').innerText = `Month ${x}`;
-            document.getElementById('readoutYPrime').innerText = `+${rate.toFixed(2)} cm²/mo`;
-
-            let analysis = "";
-            if (x < 8) {
-                analysis = `Establishment Stage (Lag Phase). The derivative value is low (+${rate.toFixed(1)} cm²/month). The oil palm seedling is allocating metabolic energy to subterranean root structure development. Early-stage nursery schedules should prioritize root anchoring over foliar canopy expansion.`;
-            } else if (x >= 8 && x <= 14) {
-                if (x === 12) {
-                    analysis = `MAXIMUM INFLECTION POINT! At Month 12, the first derivative peaks at its absolute physiological ceiling (+${rate.toFixed(1)} cm²/month). Crop metabolic efficiency is running at 100%. This marks the critical agronomic window to deploy precision nitrogen boosters to maximize long-term yields.`;
-                } else {
-                    analysis = `Exponential Phase. Canopy expansion speed is accelerating dramatically. The crop requires strict, consistent micro-irrigation schedules to prevent moisture stress from hindering aggressive foliar cell expansion.`;
-                }
-            } else {
-                analysis = `Maturation Stage (Diminishing Returns). The derivative curve slopes toward zero (+${rate.toFixed(2)} cm²/month). The canopy has reached its maximum physical crowding limit. Nitrogen fertilizer application must be dialed back to eliminate toxic soil runoff and financial waste.`;
-            }
-            document.getElementById('readoutLayman').innerText = analysis;
-        }
-
-        // UI Tab System
-        function switchTab(tabNum) {
-            document.getElementById('tab1Btn').classList.toggle('active', tabNum === 1);
-            document.getElementById('tab2Btn').classList.toggle('active', tabNum === 2);
-            document.getElementById('tab1Content').classList.toggle('hidden', tabNum !== 1);
-            document.getElementById('tab2Content').classList.toggle('hidden', tabNum !== 2);
-        }
-
-        function resetParameters() {
-            document.getElementById('nitrogenSlider').value = 100;
-            document.getElementById('weatherSlider').value = 2;
-            updateSimulation();
-        }
-
-        // Event Listeners for Live Changes
-        document.getElementById('nitrogenSlider').addEventListener('input', updateSimulation);
-        document.getElementById('weatherSlider').addEventListener('input', updateSimulation);
-
-        // Initial Boot
-        updateSimulation();
-    </script>
 </body>
 </html>
